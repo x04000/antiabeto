@@ -1,0 +1,251 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/bricolage-grotesque/wdth.css";
+@import "@fontsource-variable/fraunces/index.css";
+@import "@fontsource-variable/caveat/index.css";
+/* Bricolage has no Cyrillic: Oswald (condensed and heavy, like the shouting voice)
+   covers Russian headings. Its unicode-range keeps it from loading for Latin text. */
+@import "@fontsource-variable/oswald/wght.css";
+
+/*
+  AntiAbeto design tokens.
+  - Palette from the brief. Brand red #D75C4D is only used behind dark ink text (4.7:1)
+    or as large/decorative art. Red text on cream uses berry-ink #A93C2F (5.5:1).
+  - Bricolage Grotesque (condensed, heavy) is the shouting voice of the brand.
+    Caveat is the handwriting of the postcards. Fraunces is the fake-official
+    and fake-luxury voice (certificates, gold edition).
+  - Hard offset "sticker" shadows mark the things you can press or that sit on top
+    (buttons, the postcard, selected cards). Everything else stays flat on paper.
+*/
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.75rem;
+
+  --forest: #17251d;
+  --pine: #263d30;
+  --berry: #d75c4d;
+  --berry-ink: #a93c2f;
+  --cream: #f5f0e6;
+  --paper: #fffdf8;
+  --gold: #e6c878;
+  --gold-ink: #7a5d12;
+  --ink: #171717;
+
+  --background: var(--cream);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--forest);
+  --primary-foreground: var(--cream);
+  --secondary: var(--pine);
+  --secondary-foreground: var(--cream);
+  --muted: #ebe4d5;
+  --muted-foreground: #4a5a50;
+  --accent: #ebe4d5;
+  --accent-foreground: var(--ink);
+  --destructive: var(--berry-ink);
+  --border: #d6cbb6;
+  --input: #c9bda5;
+  --ring: var(--berry-ink);
+}
+
+/* Dark sections (forest bands) swap the focus ring to gold so it stays visible. */
+.on-dark {
+  --ring: var(--gold);
+  --muted-foreground: #c9d3cb;
+}
+
+/* CJK has no web font (several MB each): the system's own font, picked per language
+   so shared Han characters take the right regional shapes. */
+:root {
+  --font-cjk: "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", "PingFang SC", "Microsoft YaHei", "Malgun Gothic";
+}
+:root:lang(zh) {
+  --font-cjk: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Hiragino Sans GB", "Source Han Sans SC";
+}
+:root:lang(ko) {
+  --font-cjk: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Source Han Sans KR";
+}
+
+@theme inline {
+  --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, var(--font-cjk), sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Oswald Variable", ui-sans-serif, system-ui, var(--font-cjk), sans-serif;
+  --font-hand: "Caveat Variable", "Segoe Print", var(--font-cjk), cursive;
+  --font-serif: "Fraunces Variable", Georgia, var(--font-cjk), serif;
+
+  --color-forest: var(--forest);
+  --color-pine: var(--pine);
+  --color-berry: var(--berry);
+  --color-berry-ink: var(--berry-ink);
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
+  --color-ink: var(--ink);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --animate-unwrap-lid: unwrap-lid 700ms cubic-bezier(0.3, 1.4, 0.5, 1) forwards;
+  --animate-rise: rise 520ms cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+  --animate-wiggle: wiggle 600ms ease-in-out;
+  --animate-stamp: stamp 420ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+
+  @keyframes unwrap-lid {
+    0% { transform: translateY(0) rotate(0); opacity: 1; }
+    60% { transform: translateY(-120%) rotate(-18deg); opacity: 1; }
+    100% { transform: translateY(-220%) rotate(-32deg); opacity: 0; }
+  }
+  @keyframes rise {
+    from { transform: translateY(24px) scale(0.96); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-6deg); }
+    50% { transform: rotate(5deg); }
+    75% { transform: rotate(-3deg); }
+  }
+  @keyframes stamp {
+    from { transform: scale(1.8) rotate(-14deg); opacity: 0; }
+    to { transform: scale(1) rotate(-8deg); opacity: 1; }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  /* Korean wraps between words, as it is read; breaking inside a word looks broken. */
+  html:lang(ko) {
+    word-break: keep-all;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-variation-settings: "wdth" 100;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  [role="switch"],
+  [role="radio"],
+  [role="checkbox"],
+  [role="menuitem"],
+  [role="option"] {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled="true"],
+  input:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@layer components {
+  /* The shouting voice: condensed, heavy, uppercase. */
+  .font-shout {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-variation-settings: "wdth" 75;
+    text-transform: uppercase;
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    /* Long single words (Russian, German compounds) break instead of widening the page on phones. */
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  /* Full-height CJK glyphs and tall Cyrillic caps need room between lines. */
+  :lang(ja) .font-shout,
+  :lang(zh) .font-shout,
+  :lang(ko) .font-shout {
+    line-height: 1.12;
+    letter-spacing: 0;
+  }
+  /* Break at phrase boundaries, never inside a word: Japanese has no spaces (Korean is handled on html). */
+  :lang(ja) .font-shout {
+    word-break: auto-phrase;
+  }
+  :lang(ru) .font-shout {
+    line-height: 1.02;
+  }
+  .sticker {
+    border: 2px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .sticker-sm {
+    border: 2px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  /* Postage stamp perforation: the identity motif. Holes only in the padding ring;
+     the second (solid, content-box) mask layer keeps the centre of the stamp intact. */
+  .perforated {
+    --hole: 5px;
+    -webkit-mask:
+      radial-gradient(circle var(--hole) at var(--hole) var(--hole), #0000 98%, #000) calc(-1 * var(--hole)) calc(-1 * var(--hole)) / calc(var(--hole) * 3) calc(var(--hole) * 3) round,
+      linear-gradient(#000 0 0) content-box;
+    mask:
+      radial-gradient(circle var(--hole) at var(--hole) var(--hole), #0000 98%, #000) calc(-1 * var(--hole)) calc(-1 * var(--hole)) / calc(var(--hole) * 3) calc(var(--hole) * 3) round,
+      linear-gradient(#000 0 0) content-box;
+  }
+  /* Gift-wrap ribbon band used to separate big sections. */
+  .wrap-band {
+    background: repeating-linear-gradient(-45deg, var(--berry) 0 14px, var(--cream) 14px 28px);
+  }
+  .paper-lines {
+    background-image: repeating-linear-gradient(transparent 0 31px, rgb(23 37 29 / 0.12) 31px 32px);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

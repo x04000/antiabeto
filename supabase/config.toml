@@ -1,0 +1,19 @@
+# Supabase CLI configuration for AntiAbeto.
+# Run `supabase link --project-ref <ref>` before deploying.
+project_id = "antiabeto"
+
+# The functions validate everything themselves (owner token, rate limits,
+# reveal dates). JWT verification is disabled so the frontend can call them
+# with either the legacy anon key or the new sb_publishable_ key, which is
+# not a JWT.
+[functions.create-tree]
+verify_jwt = false
+
+[functions.public-tree]
+verify_jwt = false
+
+[functions.send-gift]
+verify_jwt = false
+
+[functions.owner]
+verify_jwt = false
